@@ -1,7 +1,9 @@
-# Shared zizmor configuration for moov-io repositories.
-# Callers may reference moov-io/.github reusable workflows by branch.
+# zizmor configuration for this repository.
+# The reusable workflow checks out the caller and does not load this file.
+# Callers that want the same policy can copy it.
+# Pin uses of moov-io/.github reusable workflows to a commit SHA.
 rules:
   unpinned-uses:
     config:
       policies:
-        moov-io/.github: ref-pin
+        moov-io/.github: hash-pin

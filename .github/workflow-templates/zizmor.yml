@@ -16,4 +16,4 @@ jobs:
       security-events: write
       contents: read
       actions: read
-    uses: moov-io/.github/.github/workflows/zizmor.yml@768836368a4ebdf0959c6497d41433e7193103cc # pin to a SHA; renovate can bump this
+    uses: moov-io/.github/.github/workflows/zizmor.yml@86ab84718610b0e4093a5760ce32e6b32cdfec38 # pin to a commit SHA
