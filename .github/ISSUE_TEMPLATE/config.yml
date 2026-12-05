@@ -1,0 +1,9 @@
+---
+blank_issues_enabled: true
+contact_links:
+  - name: Moov Slack
+    url: https://slack.moov.io/
+    about: Ask questions and talk with the community.
+  - name: Security policy
+    url: https://github.com/moov-io/.github/blob/master/.github/SECURITY.md
+    about: Report a security vulnerability privately. Do not open a public issue.
