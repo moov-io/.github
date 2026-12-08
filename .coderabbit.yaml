@@ -1,0 +1,159 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+#
+# Org-wide CodeRabbit defaults for moov-io.
+# CodeRabbit loads this file for every repository that has no config of its own
+# when an identical copy lives in moov-io/coderabbit (see README).
+language: en-US
+early_access: false
+tone_instructions: >-
+  Be concise and specific. Prioritize spec correctness, silent data loss,
+  validation, security, and API compatibility. Skip gofmt and golangci-lint
+  nits. Do not invent field widths or XML paths.
+
+reviews:
+  profile: chill
+  request_changes_workflow: false
+  high_level_summary: true
+  high_level_summary_in_walkthrough: true
+  high_level_summary_instructions: >-
+    Summarize spec-facing and user-visible impact. Call out testdata, validation,
+    OpenAPI, and dependency changes. Omit file-by-file lists.
+  review_status: true
+  collapse_walkthrough: true
+  sequence_diagrams: false
+  poem: false
+  in_progress_fortune: false
+  suggested_labels: false
+  auto_apply_labels: false
+  suggested_reviewers: false
+  auto_assign_reviewers: false
+  enable_prompt_for_ai_agents: true
+  merge_risk_instructions: >-
+    Parser, writer, validation, checksum, and testdata golden-file changes are
+    high risk. OpenAPI and generated-client contract changes are high risk.
+    Docs-only, comment-only, and CI-only changes are low risk.
+  security_risk_instructions: >-
+    These libraries parse untrusted payment files. Bounds checks, parser resource
+    limits, and input validation are high risk. Docker HTTP APIs are
+    internet-facing. Never log PANs, account numbers, or full payment files.
+  path_filters:
+    - "!**/vendor/**"
+    - "!**/third_party/**"
+    - "!**/bin/**"
+    - "!**/coverage.txt"
+  path_instructions:
+    - path: "**/*.go"
+      instructions: |-
+        Follow Go Code Review Comments and the style of adjacent files.
+        New .go files need the same Apache 2.0 license header as a neighbor.
+        Do not import github.com/moovfinancial/*.
+        Reuse github.com/moov-io/base instead of reinventing time, HTTP, or strftime helpers.
+        Wrap errors with fmt.Errorf("...: %w", err). Do not discard errors. Do not panic in library code.
+        Do not log payment files, account numbers, PANs, or other PII.
+        Match existing names (ID, ACH, NACHA, Fedwire). Skip gofmt and import-order nits.
+        Exported APIs should stay Read/Write/Parse from io.Reader/io.Writer where that is the package pattern.
+        For parsers and writers, treat spec docs and testdata as authoritative. Flag guessed field widths, record order, padding, or XML/JSON paths.
+        Never truncate, re-pad, or coerce a value to make a test pass. Do not weaken validation or skip checksums.
+    - path: "**/*_test.go"
+      instructions: |-
+        Use table-driven tests when there are multiple cases.
+        Use github.com/stretchr/testify/require when the package already does.
+        Test names follow TestFoo, TestFoo_Bar, or TestFoo__Bar. Call t.Helper() in fixtures.
+        Prefer real-format files under testdata/ over hand-waved strings.
+        Do not lower coverage thresholds. Do not weaken assertions to make a test pass.
+        Extend existing fuzz tests and corpora rather than replacing them.
+    - path: "**/testdata/**"
+      instructions: |-
+        Testdata is authoritative for the file-format spec.
+        Flag truncation, re-padding, record reordering, encoding changes, and silent value edits.
+        Do not suggest rewriting a golden file unless the pull request states an explicit spec change and tests cover it.
+        Preserve the encoding already used (ASCII, EBCDIC, X9, and similar).
+    - path: "{client,pkg/client,internal/client}/**"
+      instructions: |-
+        This tree is generated from the OpenAPI spec. Flag hand-edits that belong in openapi.yaml (or the repo's spec file) followed by regeneration.
+        Do not suggest refactors or style changes in generated code.
+        Edits that only make tests compile after regen are acceptable.
+    - path: "**/*openapi*.{yaml,yml,json}"
+      instructions: |-
+        The OpenAPI spec is the HTTP contract. Flag breaking changes to paths, schemas, and status codes.
+        After spec changes, clients should be regenerated with the repo's openapi-generator helper, not edited by hand.
+    - path: "**/.github/workflows/**"
+      instructions: |-
+        Pin third-party GitHub Actions by commit SHA.
+        Prefer a reusable workflow from moov-io/.github over a copied job definition.
+        Do not commit lint-project.sh, bin/, or coverage.txt.
+    - path: "**/Dockerfile*"
+      instructions: |-
+        Keep Dockerfiles boring and aligned with sibling moov-io images. Published images are moov/<repo>.
+    - path: "**/go.mod"
+      instructions: |-
+        Do not add github.com/moovfinancial/* to a moov-io module.
+        Flag a new dependency that the pull request does not clearly need.
+    - path: "**/README.md"
+      instructions: |-
+        Example stubs such as []byte{...} and // ... are intentional. Do not flag them as incomplete or expand them.
+  auto_review:
+    enabled: true
+    drafts: false
+    auto_incremental_review: true
+    base_branches:
+      - "^main$"
+      - "^release/.*$"
+    ignore_usernames:
+      - "dependabot[bot]"
+      - "renovate[bot]"
+    ignore_title_keywords:
+      - "WIP"
+  auto_approvals:
+    enabled: false
+  finishing_touches:
+    unit_tests:
+      enabled: false
+    simplify:
+      enabled: false
+  pre_merge_checks:
+    title:
+      mode: off
+    description:
+      mode: off
+    issue_assessment:
+      mode: off
+  tools:
+    languagetool:
+      enabled: false
+    markdownlint:
+      enabled: false
+    golangci-lint:
+      enabled: true
+    gitleaks:
+      enabled: true
+    trufflehog:
+      enabled: true
+    actionlint:
+      enabled: true
+    zizmor:
+      enabled: true
+    hadolint:
+      enabled: true
+    shellcheck:
+      enabled: true
+    buf:
+      enabled: true
+
+chat:
+  art: false
+  auto_reply: true
+  allow_non_org_members: true
+
+knowledge_base:
+  opt_out: false
+  automatic_linking_mode: auto
+  web_search:
+    enabled: true
+  code_guidelines:
+    enabled: true
+    filePatterns:
+      - files: "moov-io/.github:AGENTS.md"
+        applyTo: "**"
+  learnings:
+    scope: auto
