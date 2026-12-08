@@ -1,6 +1,7 @@
 # Shared reusable workflow for GitHub Actions security analysis.
 #
-# Other moov-io repos should call this rather than vendoring zizmor-action:
+# Other moov-io repos should call this rather than vendoring zizmor-action.
+# Pin the workflow to a commit SHA. Callers do not pick up updates automatically:
 #
 #   name: zizmor
 #   on:
@@ -16,7 +17,7 @@
 #         security-events: write
 #         contents: read
 #         actions: read
-#       uses: moov-io/.github/.github/workflows/zizmor.yml@master
+#       uses: moov-io/.github/.github/workflows/zizmor.yml@86ab84718610b0e4093a5760ce32e6b32cdfec38
 #
 # Findings are uploaded to GitHub code scanning and do not fail the job.
 # Use https://app.stepsecurity.io/ to improve workflow security

@@ -8,7 +8,7 @@ Report security bugs in Moov's open-source code to `security@moov.io`.
 Report security bugs in Moov Financial's code or products via [HackerOne](https://hackerone.com/moov).
 <!-- markdown-link-check-enable -->
 
-After submitting a report an acknowledged will be received within 5 days and
+After you submit a report, you will receive an acknowledgement within 5 days and
 you can expect a more detailed response after the investigation occurs. Moov
 may resolve issues prior to notifying the reporter.
 
@@ -26,5 +26,5 @@ time to ensure no customer impact has occurred and systems are secure.
 ## Feedback on this policy
 
 If you have suggestions on how this process can be improved please open a
-[pull request](https://github.com/moov-io/.github) on `SECURITY.md` or
+[pull request](https://github.com/moov-io/.github/blob/master/.github/SECURITY.md) on `SECURITY.md` or
 [create an issue](https://github.com/moov-io/.github/issues) to discuss.

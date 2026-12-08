@@ -1,0 +1,47 @@
+---
+name: Report an issue
+description:
+  Tell us about something that is not working the way we (probably) intend
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: What version of the project are you using?
+    validations:
+      required: true
+
+  - type: textarea
+    id: intention
+    attributes:
+      label: What were you trying to do?
+      description: >
+        Describe how you were using the project. Include code samples,
+        errors, and stack traces if appropriate.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: What did you expect to see?
+      description: >
+        A short description of how you expect the project to behave.
+    validations:
+      required: true
+
+  - type: textarea
+    id: current-behavior
+    attributes:
+      label: What did you see?
+      description: Share any logs, errors, or stack traces that you saw.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction-steps
+    attributes:
+      label: How can we reproduce the problem?
+      description: Help us reproduce the problem by sharing a minimal example.
+    validations:
+      required: true
