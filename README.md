@@ -68,11 +68,13 @@ Callers do not pick up updates to this workflow automatically. After a change la
 
 ## Dependency updates
 
-Dependabot updates GitHub Actions in every `moov-io` repository. Renovate updates all other dependencies, for example Go modules, Docker images and npm packages. The Renovate configuration of each repository turns off its GitHub Actions updates for action versions.
+The target policy is that Dependabot updates GitHub Actions and Renovate updates all other dependencies, for example Go modules, Docker images and npm packages. After a repository migrates, its Renovate configuration turns off GitHub Actions version updates.
 
-Each repository has these files:
+This is a rollout. Some repositories already follow that policy. Others, including `ach` and `iso8583`, still use Renovate for GitHub Actions updates and automerge.
+
+A migrated repository has these files:
 
 - `.github/dependabot.yml`. It checks GitHub Actions each week and puts all updates in one pull request. See [`.github/dependabot.yml`](.github/dependabot.yml) in this repository.
 - `.github/workflows/dependabot-automerge.yml`. It turns on auto-merge for Dependabot pull requests that update GitHub Actions. This repository uses [`.github/workflows/automerge.yml`](.github/workflows/automerge.yml), which also covers Renovate pull requests.
 
-Each repository also needs the repository setting for auto-merge to be on. GitHub merges a pull request after the required checks pass. If the repository has no required checks, GitHub merges the pull request at once.
+Each migrated repository also needs the repository setting for auto-merge to be on. GitHub merges a pull request after the required checks pass. If the repository has no required checks, GitHub merges the pull request at once.
