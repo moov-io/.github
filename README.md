@@ -26,8 +26,24 @@ What this repository *does* share:
 | --- | --- |
 | [`AGENTS.md`](AGENTS.md) | Canonical source. Copy or point to it from each project. |
 | [`agents/moov.agent.md`](agents/moov.agent.md) | GitHub Copilot **custom agent**, available to pick in every `moov-io` repository. |
+| [`.coderabbit.yaml`](.coderabbit.yaml) | Org-wide CodeRabbit review settings. CodeRabbit loads the copy in [`moov-io/coderabbit`](https://github.com/moov-io/coderabbit) for other repositories. |
 
 To apply the defaults in another project, add a root `AGENTS.md` that links here and then lists only local commands and layout. A local `AGENTS.md` / `CLAUDE.md` always wins on conflict.
+
+## CodeRabbit
+
+The [CodeRabbit](https://coderabbit.ai) GitHub App is installed on every current and future `moov-io` repository. It reviews pull requests targeting the default branch (`master` or `main`). Drafts, `WIP` titles, Dependabot, and Renovate are skipped.
+
+Org-wide review settings live in [`.coderabbit.yaml`](.coderabbit.yaml). CodeRabbit only auto-loads that file for *other* repositories when an identical copy is on the default branch of [`moov-io/coderabbit`](https://github.com/moov-io/coderabbit). Keep the two files in sync.
+
+A repository that needs extra rules can add its own `.coderabbit.yaml` with `inheritance: true` so local `AGENTS.md` still applies:
+
+```yaml
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+inheritance: true
+```
+
+Without `inheritance: true`, a local file replaces the org defaults. Comment `@coderabbitai configuration` on a pull request to see the resolved settings. Comment `@coderabbitai review` to review a draft.
 
 ## Shared workflows
 
